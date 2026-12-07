@@ -41,3 +41,6 @@ html[data-theme="dark"] .science-live-wallpaper:after{background:radial-gradient
 
 /* Keep Subjects on the left; show only Subjects while Cloud Computing is open. */
 .lab-nav>.subject-picker{margin-left:0!important}.lab-nav.cloud-mode>[data-nav]{display:none!important}
+
+/* Align the main navigation with the page content at the left edge. */
+.lab-nav{justify-content:flex-start!important;padding-left:max(12px,calc((100vw - 1060px)/2))!important}
