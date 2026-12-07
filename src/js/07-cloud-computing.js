@@ -13,7 +13,7 @@
   const subjectPicker = document.createElement("div");
   subjectPicker.className = "subject-picker";
   subjectPicker.innerHTML = '<button class="subject-picker-button" type="button" aria-haspopup="true" aria-expanded="false">Subjects <span aria-hidden="true">⌄</span></button><div class="subject-picker-menu" hidden><button type="button" data-subject="data-science">Data Science <small>DS Laboratory</small></button><button type="button" data-subject="cloud-computing">Cloud Computing <small>Cloud Laboratory</small></button></div>';
-  nav.append(subjectPicker);
+  nav.prepend(subjectPicker);
 
   const cloud = document.createElement("section");
   cloud.className = "cloud-view";
