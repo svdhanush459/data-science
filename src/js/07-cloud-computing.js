@@ -81,6 +81,7 @@
   }
 
   function openDataScience() {
+    nav.classList.remove("cloud-mode");
     cloud.hidden = true;
     dashboard.classList.remove("hide");
     detail?.classList.remove("show");
@@ -94,6 +95,7 @@
   }
 
   function openCloudComputing() {
+    nav.classList.add("cloud-mode");
     cloud.hidden = false;
     dashboard.classList.add("hide");
     detail?.classList.remove("show");
