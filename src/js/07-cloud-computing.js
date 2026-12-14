@@ -59,7 +59,7 @@
       ["PROTECT", "Cloud security analyst", "Helps review identity, configuration, monitoring, and cloud security controls."],
     ] },
     Modules: { eyebrow: "COURSE MATERIALS", title: "Cloud Computing Modules", intro: "A suggested learning sequence for the Cloud Computing laboratory.", cards: [
-      ["MODULE 01", "Cloud foundations", "Service models, deployment models, regions, and shared responsibility."],
+      ["MODULE 01", "Cloud foundations", "Service models, deployment models, regions, and shared responsibility.", "Module 1"],
       ["MODULE 02", "Compute and storage", "Virtual machines, containers, object storage, and databases."],
       ["MODULE 03", "Networking and security", "Virtual networks, identity, access control, and secure connectivity."],
       ["MODULE 04", "Cloud architecture", "Availability, scaling, resilience, monitoring, and cost planning."],
@@ -71,11 +71,17 @@
 
   function showCloudPage(page) {
     const view = views[page] || views.Home;
+    const activePage = page === "Module 1" ? "Modules" : page;
     cloudNav.querySelectorAll("[data-cloud-page]").forEach((button) => {
-      const active = button.dataset.cloudPage === page;
+      const active = button.dataset.cloudPage === activePage;
       button.classList.toggle("active", active);
       if (active) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
     });
+    if (page === "Module 1") {
+      content.innerHTML = `<button class="cloud-module-back" type="button" data-cloud-back>← Back to Modules</button><section class="cloud-hero"><span class="cloud-eyebrow">CLOUD COMPUTING · MODULE 01</span><h2>Cloud Foundations</h2><p>Module 1 course materials and CHO document.</p></section><div class="cloud-module-resources"><article class="cloud-module-resource"><span class="cloud-card-label">COURSE MATERIAL</span><h3>Cloud Computing Course Material</h3><p>The full Module 1 course material PDF.</p><a href="cloud-computing/module-01/Cloud_computing_coursematerial.pdf" target="_blank" rel="noopener">Open course PDF ↗</a></article><article class="cloud-module-resource"><span class="cloud-card-label">CHO</span><h3>CC CHO</h3><p>Module 1 CHO document.</p><a href="cloud-computing/module-01/CC_CHO.doc" download>Download CHO document ↓</a></article></div>`;
+      content.querySelector("[data-cloud-back]").addEventListener("click", () => showCloudPage("Modules"));
+      return;
+    }
     content.innerHTML = `<section class="cloud-hero"><span class="cloud-eyebrow">${view.eyebrow}</span><h2>${view.title}</h2><p>${view.intro}</p></section><div class="cloud-cards">${view.cards.map(([label, title, description, target]) => `<article class="cloud-card"><span class="cloud-card-label">${label}</span><h3>${title}</h3><p>${description}</p>${target ? `<button type="button" data-cloud-target="${target}">Explore ${title} <span aria-hidden="true">→</span></button>` : ""}</article>`).join("")}</div><p class="cloud-note">Learning content is provided for practice. Review a cloud provider’s pricing before creating resources.</p>`;
     content.querySelectorAll("[data-cloud-target]").forEach((button) => button.addEventListener("click", () => showCloudPage(button.dataset.cloudTarget)));
   }
